@@ -1,3 +1,6 @@
+
+# Metafusion clinical pipeline
+
 # Table of Contents
 1. [Clinical implementation features](#clinical-implementation-features)
 2. [Running MetaFusion clinical](#running-MetaFusion-clinical)
