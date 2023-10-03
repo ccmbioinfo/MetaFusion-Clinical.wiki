@@ -254,13 +254,16 @@ correspond to separate calls in the annotated CFF file
 
 # Minimum Working Example (In Progress)
 
-Note: This tutorial requires scripting experience. Absolute paths must be properly set
+Note: This tutorial requires scripting experience. Absolute paths and file names must be properly set where needed
 
 The minimum working example (MWE) shows two runs each with a set of patients
 
-https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE
+https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE       
 
-First, start the Docker environment. Make sure that 8G of RAM (Memory) is set in Docker "Resources" tab, otherwise program will crash.
+The empty database, `historical_database.EMPTY.db`, can be copied and renamed `historical_database.db` to use in this tutorial.
+<br> 
+
+First, start the Docker environment. Make sure that 8G of RAM (Memory) is set in Docker "Resources" tab, otherwise the program will crash.
 
 ```
 docker run -it --entrypoint /bin/bash -v /Users/maposto/MetaFusion-Clinical:/Users/maposto/MetaFusion-Clinical mapostolides/metafusion:readxl_writexl
@@ -274,26 +277,36 @@ Then, navigate to the scripts directory. All scripts will be run in this directo
 cd /Users/maposto/MetaFusion-Clinical/scripts
 ```
 
-## Run 1
-Starting with an empty database, run MetaFusion-Clinical on `run1.cff` which contains 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
+### Run 1
+Starting with an empty database (assign database file name and path appropriately), run MetaFusion-Clinical on `run1.cff` which contains 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
 
-The output file in excel format, `final.n2.cluster.filt.xlsx`, or the plain text format, `final.n2.cluster.filt`, should be produced.
+To do this, run the script `RUN1.MWE.sh`
 
-## Updata clinical fusions
+Note that the absolute paths for `database=`, `fusiontools=`, `ref_dir=`, `outdir=`, `cff=` must be set
 
-Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table. This is important because there is a KIAA1549--BRAF fusion called by only one caller in Run 2
+The output file in excel format, `final.n2.cluster.filt.xlsx`, or the plain text format, `final.n2.cluster.filt`, will be produced inside the directory `run1`
 
-To do this, run the script https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE/RUN_update_fusion_database_tables.sh.
+### Update clinical fusions
+
+Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table. This is important because there is a KIAA1549--BRAF fusion called by only one caller in Run 2 which will not pass the filters otherwise.a
+
+To do this, run the script `UPDATE_clinical_fusions.MWE.sh`
 
 Note that absolute paths for `database=`, `excel=` and `scripts=` directories must be set
 
-## Run 2
-Now that the clinical_fusions database table is loaded with the results of run1, run on `run2.cff`, which contains 4 patients: One with a BCR--ABL1 fusion and three with a KIAA1549--BRAF fusion. Note that in patient7, only one caller calls the fusion KIAA1549--BRAF. It's been added to the clinical_fusions database table, which allows this call to be put into the final output file.
+### Run 2
+Now that the clinical_fusions database table is loaded with the results of run1, run on `run2.cff`, which contains 4 patients: One with a BCR--ABL1 fusion and three with a KIAA1549--BRAF fusion. Note that in patient7, only one caller calls the fusion KIAA1549--BRAF. It's been added to the clinical_fusions database table, which allows this call to be put into the final output file. 
 
- This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables.
+This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables, and can be confirmed by looking at the **clinical_samples** and **num_clinical_samples** columns of the output file `final.n2.cluster.filt.xlsx`.
 
+Note that the absolute paths for `database=`, `fusiontools=`, `ref_dir=`, `outdir=`, `cff=` must be set
 
-# Other test data
+### Output files
+The directories with all output files from the two runs have been pre-run, and  are in `run1.out` and `run2.out` to confirm that your runs worked correctly
+
+The database file `historical_database.LOADED.db` is what your database should look like after completing the tutorial. 
+
+### Other test data
 
 For more test data to play around with, sample CFF files can be found here:
 
