@@ -7,9 +7,9 @@
 3. [Singularity and Docker images](#Singularity-and-Docker-images)
 4. [Database File](#Database-File)
 5. [Viewing database tables](#Viewing-database-tables)
-6. [Updating Database Tables](#Updating-Database-Tables)
-7. [Final Output File column descriptions](#Final-Output-File-column-descriptions)
-8. [Minimum Working Example](#Minimum-Working-Example)
+6. [Final Output File column descriptions](#Final-Output-File-column-descriptions)
+7. [Minimum Working Example](#Minimum-Working-Example)
+8. [Updating Database Tables](#Updating-Database-Tables)
 
 # Clinical implementation features
 
@@ -77,7 +77,7 @@ arriba\'s blacklist file. Used in blocklist step
 
 **\--update_hist (Optional)**: When this flag is used, updates historical_fusions table with current run. Removing this flag allows a run to be annotated with previous calls without adding calls in current run to the historical_fusions table
 
-**\--ref_dir**:
+**\--ref_dir**: Directory containing MetaFusion's annotation files
 
 Flags labelled \"Optional\" can be removed and MetaFusion will still
 work. The locations of files are specified in the test data run script
@@ -102,18 +102,18 @@ The database **historical_fusions.db** is a database containing 3 tables: **hist
 
 - **Historical Fusion Table**: Updated automatically when MetaFusion is run. A record of all calls made by callers, before filtration. Used to annotate new calls with calls seen before. Can be used to inform curation of the **clinical_fusions**, and **false_positives** tables, allowing for identification of clinically relevant fusions and false positives based on recurrence.
 
-- **Clinical Fusions Table**: A manually updated table containing clinically relevant fusions. Serves as a record of all previously seen clinically relevant calls, and used to annotate new calls with calls those seen before.
+- **Clinical Fusions Table**: A manually updated table containing clinically relevant fusions. Serves as a record of all previously seen clinically relevant calls, used to annotate new calls with calls seen before, and allows fusion call to bypass MetaFusion's filters and end up in the final output file.
 
 - **False Positives Table**: A manually curated false positive list. Calls in current run that match based on gene name are removed from MetaFusion's final output. Breakpoints are not considered. 
 
 
 # Viewing database tables
 
-To view the contents of the database tables, the following script should be copied to your PWD (working directory) and run:
+To view the contents of the database tables, the following script can be used:
 
-`~/MetaFusion.clinical/scripts/RUN_update_fusion_database_tables.sh`
+`VIEW_database_tables.sh`
 
-There are several settings which need to be specified in this script, and you will need to edit (your version) of this script to choose the settings you want. You can select the "view" operation, and the table you are interested in, and an Excel spreadsheet will be generated showing you the contents of the table.
+Ensure the "view" option is selected, and choose the database table you wish to view. An excel spreadsheet will be generated showing you the contents of the table chosen.
 
 For the historical_fusions table, "view" is the only permitted operation, since it is updated automatically when MetaFusion.clinical is run. Two files are generated for this table:
 
@@ -129,44 +129,6 @@ For the clinical_fusions table, the following file will be produced:
 - `clinical_fusions.view.2021-04-22.09:50:34.xlsx`
 
 
-# Updating Database Tables
-
-In order to improve MetaFusion’s usefulness, the **clinical_fusions** and **false_positives** database tables should be updated as new samples are run. The script to do this can be found here:
-
-https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/scripts/RUN_update_fusion_database_tables.sh
-
-This script takes 4 arguments, which are specified inside the file:
-
-```
-# Absolute path to database
-database=/absolute/path/to/historical_fusions.db
-
-# Absolute path to Excel spreadsheet with selected calls
-excel=/absolute/path/to/final.n2.cluster.CLIN.xlsx
-
-# Operation "add"
-operation=add
-
-# Table to update "clinical_fusions" or "false_positives"
-table=clinical_fusions
-```
-
-The above script has the following variables that need to be set:
-
-- **historical_fusions.db**: the database, with an absolute path
-- **final.n2.cluster.CLIN.xlsx**: The Excel spreadsheet containing a subset of MetaFusion’s output, which you have decided are clinically relevant fusions. Ideally, one should make a copy of the “final.n2.cluster.xlsx” spreadsheet provided by MetaFusion and delete the rows.
-
-When using this script, one should be inside a chosen directory where an Excel spreadsheet containing the contents of the **clinical_fusions** or **false_positives** table will be generated specifying the date and time, as follows:
-
-- `clinical_fusions.2021-03-22.15:55:01.xlsx`
-- `clinical_fusions.updated.2021-03-22.15:55:01.xlsx`
-
-One can then open the above spreadsheets to compare the original and updated tables to confirm that the desired fusions have been added correctly.
-
-**Notes**:
-
-- The Excel spreadsheet must be a subset of MetaFusion output. This is the only compatible format.
-- The rows that are to be removed by deleting the entire row, and not just the text within that row. There should be no blank rows between calls.
 
 
 # Final Output File column descriptions
@@ -311,3 +273,40 @@ The database file `historical_database.LOADED.db` is what your database should l
 For more test data to play around with, sample CFF files can be found here:
 
 https://github.com/ccmbioinfo/MetaFusion-Clinical/tree/master/test_data/cff
+
+# Updating Database Tables
+
+In order to improve MetaFusion’s usefulness, the **clinical_fusions** and **false_positives** database tables should be updated as new samples are run. The script `UPDATE_clinical_fusions.MWE.sh` can be used for this
+
+This script takes 4 arguments, which are specified inside the file:
+
+```
+# Absolute path to database
+database=/absolute/path/to/historical_fusions.db
+
+# Absolute path to Excel spreadsheet with selected calls
+excel=/absolute/path/to/final.n2.cluster.CLIN.xlsx
+
+# Operation "add"
+operation=add
+
+# Table to update "clinical_fusions" or "false_positives"
+table=clinical_fusions
+```
+
+The above script has the following variables that need to be set:
+
+- **historical_fusions.db**: the database, with an absolute path
+- **final.n2.cluster.CLIN.xlsx**: The Excel spreadsheet containing a subset of MetaFusion’s output, which you have decided are clinically relevant fusions. Ideally, one should make a copy of the “final.n2.cluster.xlsx” spreadsheet provided by MetaFusion and delete the rows.
+
+When using this script, one should be inside a chosen directory where an Excel spreadsheet containing the contents of the **clinical_fusions** or **false_positives** table will be generated specifying the date and time, as follows:
+
+- `clinical_fusions.2021-03-22.15:55:01.xlsx`
+- `clinical_fusions.updated.2021-03-22.15:55:01.xlsx`
+
+One can then open the above spreadsheets to compare the original and updated tables to confirm that the desired fusions have been added correctly.
+
+**Notes**:
+
+- The Excel spreadsheet must be a subset of MetaFusion output. This is the only compatible format.
+- The rows that are to be removed by deleting the entire row, and not just the text within that row. There should be no blank rows between calls.
