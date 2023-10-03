@@ -254,6 +254,8 @@ correspond to separate calls in the annotated CFF file
 
 # Minimum Working Example (In Progress)
 
+Note: This tutorial requires scripting experience. Absolute paths must be properly set
+
 The minimum working example (MWE) shows two runs each with a set of patients
 
 https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE
@@ -266,21 +268,27 @@ docker run -it --entrypoint /bin/bash -v /Users/maposto/MetaFusion-Clinical:/Use
 
 This creates the path `/Users/maposto/MetaFusion-Clinical` inside the running container.
 
-Then, navigate to the scripts directory:
+Then, navigate to the scripts directory. All scripts will be run in this directory
 
 ```
-cd /Users/maposto/MetaFusion-Clinical/scripts/
+cd /Users/maposto/MetaFusion-Clinical/scripts
 ```
 
 ## Run 1
 Starting with an empty database, run MetaFusion-Clinical on `run1.cff` which contains 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
 
-Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table
+The output file in excel format, `final.n2.cluster.filt.xlsx`, or the plain text format, `final.n2.cluster.filt`, should be produced.
+
+## Updata clinical fusions
+
+Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table. This is important because there is a KIAA1549--BRAF fusion called by only one caller in Run 2
+
+To do this, run the script https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE/RUN_update_fusion_database_tables.sh.
+
+Note that absolute paths for `database=`, `excel=` and `scripts=` directories must be set
 
 ## Run 2
-Now that the database tables are loaded, run MetaFusion-Clinical on `run2.cff`, which contains 4 patients: One with a BCR--ABL1 fusion and two with a KIAA1549--BRAF fusion. Note that in patient7, only one caller calls the fusion KIAA1549--BRAF. Adding it to the clinical_fusions database table will allow this call to be put into the final output file despite the fact that it would not otherwise pass MetaFusion's filters.
-
-
+Now that the clinical_fusions database table is loaded with the results of run1, run on `run2.cff`, which contains 4 patients: One with a BCR--ABL1 fusion and three with a KIAA1549--BRAF fusion. Note that in patient7, only one caller calls the fusion KIAA1549--BRAF. It's been added to the clinical_fusions database table, which allows this call to be put into the final output file.
 
  This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables.
 
