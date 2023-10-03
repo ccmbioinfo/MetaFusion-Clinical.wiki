@@ -9,7 +9,7 @@
 5. [Viewing database tables](#Viewing-database-tables)
 6. [Updating Database Tables](#Updating-Database-Tables)
 7. [Final Output File column descriptions](#Final-Output-File-column-descriptions)
-
+8. [Minimum Working Example](#Minimum-Working-Example)
 
 # Clinical implementation features
 
@@ -252,4 +252,14 @@ callers)
 correspond to separate calls in the annotated CFF file
 
 
+# Minimum Working Example (In Progress)
 
+The minimum working example (MWE) shows two runs each with 3 patients
+
+## Run 1
+Starting with an empty database, run MetaFusion-Clinical on 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
+
+Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table
+
+## Run 2
+Now that the database tables are loaded, this second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables.
