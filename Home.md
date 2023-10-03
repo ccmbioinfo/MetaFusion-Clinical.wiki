@@ -258,6 +258,21 @@ The minimum working example (MWE) shows two runs each with 3 patients.
 
 https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE
 
+First, start the Docker environment:
+
+```
+docker run -it --entrypoint /bin/bash -v /Users/maposto/MetaFusion-Clinical:/Users/maposto/MetaFusion-Clinical mapostolides/metafusion:readxl_writexl
+```
+
+This creates the path `/Users/maposto/MetaFusion.clinical` inside the running container.
+
+Then, navigate to the scripts directory:
+
+```
+cd /Users/maposto/MetaFusion.clinical/scripts/
+```
+
+
 ## Run 1
 Starting with an empty database, run MetaFusion-Clinical on `run1.cff` which contains 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
 
