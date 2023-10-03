@@ -254,24 +254,23 @@ correspond to separate calls in the annotated CFF file
 
 # Minimum Working Example (In Progress)
 
-The minimum working example (MWE) shows two runs each with 3 patients.
+The minimum working example (MWE) shows two runs each with a set of patients
 
 https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE
 
-First, start the Docker environment:
+First, start the Docker environment. Make sure that 8G of RAM (Memory) is set in Docker "Resources" tab, otherwise program will crash.
 
 ```
 docker run -it --entrypoint /bin/bash -v /Users/maposto/MetaFusion-Clinical:/Users/maposto/MetaFusion-Clinical mapostolides/metafusion:readxl_writexl
 ```
 
-This creates the path `/Users/maposto/MetaFusion.clinical` inside the running container.
+This creates the path `/Users/maposto/MetaFusion-Clinical` inside the running container.
 
 Then, navigate to the scripts directory:
 
 ```
-cd /Users/maposto/MetaFusion.clinical/scripts/
+cd /Users/maposto/MetaFusion-Clinical/scripts/
 ```
-
 
 ## Run 1
 Starting with an empty database, run MetaFusion-Clinical on `run1.cff` which contains 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
@@ -279,5 +278,15 @@ Starting with an empty database, run MetaFusion-Clinical on `run1.cff` which con
 Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table
 
 ## Run 2
-Now that the database tables are loaded, run MetaFusion-Clinical on `run2.cff`, which contains 3 patients: One with a BCR--ABL1 fusion and two with a KIAA1549--BRAF fusion.
+Now that the database tables are loaded, run MetaFusion-Clinical on `run2.cff`, which contains 4 patients: One with a BCR--ABL1 fusion and two with a KIAA1549--BRAF fusion. Note that in patient7, only one caller calls the fusion KIAA1549--BRAF. Adding it to the clinical_fusions database table will allow this call to be put into the final output file despite the fact that it would not otherwise pass MetaFusion's filters.
+
+
+
  This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables.
+
+
+# Other test data
+
+For more test data to play around with, sample CFF files can be found here:
+
+https://github.com/ccmbioinfo/MetaFusion-Clinical/tree/master/test_data/cff
