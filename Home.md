@@ -99,7 +99,7 @@ docker pull mapostolides/metafusion:readxl_writexl
 
 # Reference files
 
-`reference_files.tar.gz` should be downloaded from: <link>
+`reference_files.tar.gz` should be downloaded from: https://figshare.com/articles/dataset/MetaFusion-Clinical_reference_files/24239689
 
 Then unzipped and placed inside MetaFusion-Clinical code directory at `/MetaFusion-Clinical/reference_files`
 
