@@ -5,11 +5,12 @@
 1. [Clinical implementation features](#clinical-implementation-features)
 2. [Running MetaFusion clinical](#running-MetaFusion-clinical)
 3. [Singularity and Docker images](#Singularity-and-Docker-images)
-4. [Database File](#Database-File)
-5. [Viewing database tables](#Viewing-database-tables)
-6. [Final Output File column descriptions](#Final-Output-File-column-descriptions)
-7. [Minimum Working Example](#Minimum-Working-Example)
-8. [Updating Database Tables](#Updating-Database-Tables)
+4. [Reference files](#Reference-files)
+5. [Database File](#Database-File)
+6. [Viewing database tables](#Viewing-database-tables)
+7. [Final Output File column descriptions](#Final-Output-File-column-descriptions)
+8. [Minimum Working Example](#Minimum-Working-Example)
+9. [Updating Database Tables](#Updating-Database-Tables)
 
 # Clinical implementation features
 
@@ -24,6 +25,8 @@ The clinical implementation of MetaFusion adds features and modifies MetaFusion 
 * Manual curation of clinically relevant calls, and false positives to allow for continued improvement of the tool
 
 # Running MetaFusion clinical
+
+See the MWE section for a full tutorial
 
 ```
 bash MetaFusion.clinical.sh --outdir $outdir \
@@ -51,7 +54,7 @@ format \"\$runs_dir/sample_name.\$date\"
 
 **\--gene_bed**: The MetaFusion-specific annotation file
 
-**\--annotate_exons**:  
+**\--annotate_exons**:  Annotates exons
 
 **\--fusion_annotator (Optional)** : This flag can be used to turn
 FusionAnnotator on. This should only be done if the required
@@ -94,6 +97,13 @@ Docker image can be downloaded as follows:
 docker pull mapostolides/metafusion:readxl_writexl
 ```
 
+# Reference files
+
+`reference_files.tar.gz` should be downloaded from: <link>
+
+Then unzipped and placed inside MetaFusion-Clinical code directory at `/MetaFusion-Clinical/reference_files`
+
+
 # Database File
 
 The database allows MetaFusion clinical to be customizable for a clinic's own purposes. 
@@ -127,8 +137,6 @@ For the false_positives table, the following file will be produced:
 For the clinical_fusions table, the following file will be produced:
 
 - `clinical_fusions.view.2021-04-22.09:50:34.xlsx`
-
-
 
 
 # Final Output File column descriptions
@@ -217,6 +225,8 @@ correspond to separate calls in the annotated CFF file
 # Minimum Working Example
 
 Note: This tutorial requires scripting experience. Absolute paths and file names must be properly set where needed
+
+Before starting this tutorial, ensure you have downloaded the reference files and pulled the docker container
 
 The minimum working example (MWE) shows two runs each with a set of patients
 
