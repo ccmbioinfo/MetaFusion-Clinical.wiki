@@ -252,7 +252,7 @@ callers)
 correspond to separate calls in the annotated CFF file
 
 
-# Minimum Working Example (In Progress)
+# Minimum Working Example
 
 Note: This tutorial requires scripting experience. Absolute paths and file names must be properly set where needed
 
