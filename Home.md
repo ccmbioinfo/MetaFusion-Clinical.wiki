@@ -254,12 +254,15 @@ correspond to separate calls in the annotated CFF file
 
 # Minimum Working Example (In Progress)
 
-The minimum working example (MWE) shows two runs each with 3 patients
+The minimum working example (MWE) shows two runs each with 3 patients.
+
+https://github.com/ccmbioinfo/MetaFusion-Clinical/blob/master/MWE
 
 ## Run 1
-Starting with an empty database, run MetaFusion-Clinical on 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
+Starting with an empty database, run MetaFusion-Clinical on `run1.cff` which contains 3 patients: Two with a BCR--ABL1 fusion and one with a KIAA1549--BRAF fusion.
 
 Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table
 
 ## Run 2
-Now that the database tables are loaded, this second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables.
+Now that the database tables are loaded, run MetaFusion-Clinical on `run2.cff`, which contains 3 patients: One with a BCR--ABL1 fusion and two with a KIAA1549--BRAF fusion.
+ This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables.
