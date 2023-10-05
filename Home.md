@@ -226,7 +226,7 @@ correspond to separate calls in the annotated CFF file
 
 Note: This tutorial requires scripting experience. Absolute paths and file names must be properly set where needed
 
-Before starting this tutorial, ensure you have downloaded the reference files and pulled the docker container
+Before starting this tutorial, ensure you have downloaded the reference files and pulled the docker image
 
 The minimum working example (MWE) shows two runs each with a set of patients
 
