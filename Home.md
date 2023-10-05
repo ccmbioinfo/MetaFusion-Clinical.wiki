@@ -260,7 +260,7 @@ The output file in excel format, `final.n2.cluster.filt.xlsx`, or the plain text
 
 ### Update clinical fusions
 
-Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table. This is important because there is a KIAA1549--BRAF fusion called by only one caller in Run 2 which will not pass the filters otherwise.a
+Next, add BCR--ABL1 and KIAA1549--BRAF fusions to the **clinical_fusions** database table. This is important because there is a KIAA1549--BRAF fusion called by only one caller in Run 2 which will not pass the filters otherwise
 
 To do this, run the script `UPDATE_clinical_fusions.MWE.sh`
 
@@ -269,12 +269,12 @@ Note that absolute paths for `database=`, `excel=` and `scripts=` directories mu
 ### Run 2
 Now that the clinical_fusions database table is loaded with the results of run1, run on `run2.cff`, which contains 4 patients: One with a BCR--ABL1 fusion and three with a KIAA1549--BRAF fusion. Note that in patient7, only one caller calls the fusion KIAA1549--BRAF. It's been added to the clinical_fusions database table, which allows this call to be put into the final output file. 
 
-This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables, and can be confirmed by looking at the **clinical_samples** and **num_clinical_samples** columns of the output file `final.n2.cluster.filt.xlsx`.
+This second run will get annotated with information in the **clinical_fusions** and **historical_fusions** database tables, and can be confirmed by looking at the **clinical_samples**, **num_clinical_samples**, **prev_samples** and **num_prev_samples** columns of the output file `final.n2.cluster.filt.xlsx`.
 
 Note that the absolute paths for `database=`, `fusiontools=`, `ref_dir=`, `outdir=`, `cff=` must be set
 
 ### Output files
-The directories with all output files from the two runs have been pre-run, and  are in `run1.out` and `run2.out` to confirm that your runs worked correctly
+The directories with all output files from the two runs have been pre-run, and  are in `run1.out` and `run2.out` to confirm that your runs worked correctly. Your own runs are in directories `run1` and `run2`.
 
 The database file `historical_database.LOADED.db` is what your database should look like after completing the tutorial. 
 
