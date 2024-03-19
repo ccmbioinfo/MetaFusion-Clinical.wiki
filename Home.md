@@ -103,6 +103,8 @@ docker pull mapostolides/metafusion:readxl_writexl
 
 Then unzipped and placed inside MetaFusion-Clinical code directory at `/MetaFusion-Clinical/reference_files`
 
+Note that files "new_bed.total.Oct-1-2020.uniq.bed.gz" and "hgTables.gene_symbol.ENSG.ENST.ENSP.Nov-13-2020.tsv.gz" need to be unzipped individually as well to allow the files to be read
+
 
 # Database File
 
