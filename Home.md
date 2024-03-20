@@ -309,7 +309,7 @@ table=clinical_fusions
 The above script has the following variables that need to be set:
 
 - **historical_fusions.db**: the database, with an absolute path
-- **final.n2.cluster.CLIN.xlsx**: The Excel spreadsheet containing a subset of MetaFusion’s output, which you have decided are clinically relevant fusions. Ideally, one should make a copy of the “final.n2.cluster.xlsx” spreadsheet provided by MetaFusion and delete the rows.
+- **final.n2.cluster.CLIN.xlsx**: The Excel spreadsheet containing a subset of MetaFusion’s output, which you have decided are clinically relevant fusions. Ideally, one should make a copy of the “final.n2.cluster.xlsx” spreadsheet provided by MetaFusion and delete the rows which are not being added, leaving only clinically relevant rows which are to be added to the table.
 
 When using this script, one should be inside a chosen directory where an Excel spreadsheet containing the contents of the **clinical_fusions** or **false_positives** table will be generated specifying the date and time, as follows:
 
