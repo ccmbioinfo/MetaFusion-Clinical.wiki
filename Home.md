@@ -28,6 +28,8 @@ The clinical implementation of MetaFusion adds features and modifies MetaFusion 
 
 See the MWE section for a full tutorial
 
+Note: MetaFusion assumes 0-based indexing for breakpoints in the input CFF. If using fusion callers other than the 8 we use in our manuscript, ensure that 1-based callers are converted to 0-based indexing before running MetaFusion.
+
 ```
 bash MetaFusion.clinical.sh --outdir $outdir \
                  --cff $cff  \
